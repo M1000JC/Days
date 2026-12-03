@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#647b78">
+<title>21 Días | Construye tu mejor versión</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root{--bg:#f6f5fb;--surface:#fff;--ink:#25233a;--muted:#858198;--line:#eeecf4;--purple:#647b78;--purple2:#91a9a0;--lav:#edf2ef;--mint:#e2f0e8;--green:#4d806b;--pink:#fff0f2;--shadow:0 14px 40px rgba(47,35,91,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.hero{background:linear-gradient(115deg,#526966,#829b91);color:white;padding:27px max(4vw,22px) 82px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff22;border-radius:50%;right:7%;top:-220px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.topbar{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.brand{font-weight:800;letter-spacing:.3px;font-size:18px}.brand span{background:#ffffff25;border-radius:10px;padding:8px;margin-right:8px}
+.date-label{font-size:13px;color:#e3eeea}
+.hero-content{max-width:1120px;margin:32px auto 0;position:relative;z-index:1}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#e2ece8;font-weight:700}
+.hero h1{font:800 clamp(30px,5vw,46px) 'Manrope',sans-serif;margin:9px 0 8px;letter-spacing:-1.5px}
+.hero p{color:#e8f0ed;margin:0;max-width:560px;line-height:1.6;font-size:15px}
+.wrap{max-width:1120px;margin:-48px auto 50px;padding:0 22px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--surface);border:1px solid #f0edf8;border-radius:18px;padding:19px 20px;box-shadow:var(--shadow)}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}
+.stat-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--lav);border-radius:10px;font-size:16px}
+.stat strong{display:block;font:800 29px 'Manrope',sans-serif;margin:10px 0 2px}.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:22px;align-items:start}
+.card{background:var(--surface);border:1px solid #efedf5;border-radius:20px;box-shadow:var(--shadow)}
+.main-card{padding:23px}.side{display:grid;gap:18px}.side-card{padding:21px}
+.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+h2{font:800 19px 'Manrope',sans-serif;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.primary{border:0;background:var(--purple);color:white;border-radius:12px;padding:12px 16px;font-weight:700;box-shadow:0 6px 15px #647b7830}.primary:hover{background:#526966;transform:translateY(-1px)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.filter{border:1px solid var(--line);background:white;color:var(--muted);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.filter.active{background:var(--lav);border-color:#d5e1dc;color:var(--purple)}
+.habit-list{display:grid;gap:12px}
+.habit{border:1px solid var(--line);border-radius:16px;padding:16px;transition:.2s}.habit:hover{border-color:#d9d1ff;box-shadow:0 7px 18px #425e580b}
+.habit-top{display:flex;align-items:center;gap:12px}.habit-actions button{transition:background .2s,transform .2s}.habit-actions button:active{transform:scale(.94)}
+.habit-emoji{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--lav);font-size:21px;flex-shrink:0}
+.habit-info{min-width:0;flex:1}.habit-name{font-weight:800;font-size:15px;overflow-wrap:anywhere}.habit-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.habit-actions{display:flex;gap:6px;flex-shrink:0}.more,.delete-btn{border:0;border-radius:9px;width:35px;height:35px;display:grid;place-items:center}.more{background:#f1f3f2;color:#596b66;font-size:18px}.delete-btn{background:#fff0ef;color:#b45e58;font-size:15px}.more:hover{background:#e6ece9}.delete-btn:hover{background:#f9ddda}
+.habit-progress{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:15px 0 7px}.habit-progress b{color:var(--purple)}
+.track{height:7px;border-radius:20px;background:#f0eef6;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--purple),#a9c0b5);border-radius:20px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.day{border:1px solid #eeecf4;border-radius:9px;background:#fbfaff;color:#aaa5b8;padding:7px 2px 6px;text-align:center;font-size:9px;min-width:0}
+.day span{display:block;font-size:12px;font-weight:800;margin-bottom:3px;color:#827d95}
+.day.done{background:var(--mint);border-color:#c9dfd2;color:var(--green)}.day.done span{color:var(--green)}
+.day.current{border:1.5px solid var(--purple);background:#f0f4f1}.day:disabled{opacity:.42;cursor:not-allowed}
+.habit-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}
+.streak{font-size:11px;color:#a06a25;font-weight:700}.mark-btn{border:0;border-radius:9px;padding:9px 12px;background:var(--lav);color:var(--purple);font-size:11px;font-weight:800}.mark-btn.done{background:var(--mint);color:var(--green)}
+.empty{padding:42px 15px;text-align:center;border:1px dashed #dcd7e9;border-radius:15px;color:var(--muted);line-height:1.7}.empty b{display:block;color:var(--ink);font-size:15px;margin:8px}
+.quote{background:linear-gradient(135deg,#f1edff,#f8f5ff);border-radius:15px;padding:17px;color:#536e68;font-size:13px;line-height:1.6}.quote strong{display:block;font-size:11px;margin-top:8px;color:#809890}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px}.week-day{text-align:center;font-size:10px;color:var(--muted)}.week-day b{display:grid;place-items:center;margin:7px auto 0;width:29px;height:29px;border-radius:50%;background:#f3f1f8;font-size:11px;color:#716b82}.week-day.today b{background:var(--purple);color:white}
+.goal-row{display:flex;align-items:center;gap:12px;margin-top:16px}.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--purple) var(--progress),#efedf6 0);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:6px;background:white;border-radius:50%}.ring b{position:relative;font-size:14px}.goal-copy strong{display:block;font-size:13px}.goal-copy span{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+.modal-back{position:fixed;inset:0;background:#20183c88;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}
+.modal{background:white;border-radius:20px;padding:25px;width:min(100%,430px);box-shadow:0 20px 70px #20183c44}.modal h2{margin-bottom:7px}.modal p{color:var(--muted);font-size:12px;margin:0 0 18px}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;font-weight:700;color:#5f5a70}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;outline-color:var(--purple)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.secondary{border:1px solid var(--line);background:white;color:var(--muted);border-radius:11px;padding:11px 15px;font-weight:700}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#29243d;color:white;padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#a09bad;font-size:11px;padding:0 20px 28px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{padding-bottom:75px}.hero-content{margin-top:26px}.wrap{padding:0 13px}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:24px}.layout{margin-top:14px}.main-card{padding:15px}.side{grid-template-columns:1fr}.section-head{align-items:flex-start}.section-head .primary{padding:10px 12px;font-size:12px}.days{gap:3px}.day{padding:6px 0;font-size:8px}.day span{font-size:11px}.habit{padding:12px}}
+
+.learning-section{margin-top:22px;padding:23px}
+.learning-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.learn-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff,#f7faf8)}
+.learn-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.learn-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--lav);font-size:20px}
+.learn-card h3{font-size:14px;margin:0}
+.learn-card p{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0}
+.learn-card ul{padding-left:18px;margin:8px 0 13px;color:#626d68;font-size:11px;line-height:1.7}
+.video-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#e8f0ed;color:#48665d;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800}
+.video-link:hover{background:#dce9e3}
+.learn-tag{font-size:10px;color:#6b8a7d;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+@media(max-width:850px){.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.learning-section{padding:15px}.learning-grid{grid-template-columns:1fr}.learning-head{align-items:flex-start;flex-direction:column}}
+
+
+.category-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:16px 0}
+.category-choice{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 8px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;font-weight:800;min-height:82px;transition:.18s}
+.category-choice .choice-icon{font-size:23px}.category-choice:hover{border-color:#b7cbc1;transform:translateY(-2px)}.category-choice.active{background:#e8f0ed;border:2px solid #78958a;color:#405e53}
+.learning-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:18px;border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(135deg,#fff,#f6f9f7)}
+.learning-copy h3{font:800 18px 'Manrope',sans-serif;margin:0 0 8px}.learning-copy p{font-size:13px;line-height:1.65;color:#69746f;margin:0 0 13px}.learning-copy h4{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#6b8a7d;margin:0 0 8px}.learning-copy ul{margin:0;padding-left:19px;color:#596761;font-size:12px;line-height:1.8}
+.video-area{min-width:0}.video-frame{aspect-ratio:16/9;background:#e7eeea;border-radius:12px;overflow:hidden;display:grid;place-items:center}.video-frame iframe{width:100%;height:100%;border:0}.video-placeholder{padding:18px;text-align:center;color:#60756c;font-size:13px;line-height:1.6}.video-placeholder b{display:block;font-size:30px;margin-bottom:7px}.video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.video-link{min-height:40px}.video-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
+@media(max-width:850px){.category-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.learning-detail{grid-template-columns:1fr}}
+@media(max-width:560px){.category-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-detail{padding:13px}.category-choice{min-height:74px}}
+
+
+.motivation-panel{margin:18px 0 0;padding:20px 22px;border-radius:19px;background:linear-gradient(115deg,#eaf2ee,#f7f8f4);border:1px solid #dce8e1;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.motivation-kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#668578}
+.motivation-panel h2{font:800 20px 'Manrope',sans-serif;margin:6px 0;color:#344e44}
+.motivation-panel p{font-size:13px;line-height:1.6;color:#64736c;margin:0}
+.daily-challenge{background:#fff;border:1px solid #e1eae4;border-radius:14px;padding:15px}
+.daily-challenge .challenge-label{font-size:10px;font-weight:800;color:#779486;text-transform:uppercase;letter-spacing:1px}
+.daily-challenge h3{font-size:14px;margin:7px 0;color:#344e44}
+.daily-challenge p{font-size:11px;margin-bottom:11px}
+.challenge-btn{border:0;border-radius:10px;background:#647b78;color:white;padding:10px 13px;font-size:11px;font-weight:800;min-height:40px}
+.challenge-btn.done{background:#dceee3;color:#3f755c}
+.motivation-foot{font-size:10px;color:#819087;margin-top:8px}
+@media(max-width:650px){.motivation-panel{grid-template-columns:1fr;padding:16px}.motivation-panel h2{font-size:18px}}
+
+
+.rank-panel{margin:16px 0 0;padding:19px 21px;border:1px solid #dce8e1;border-radius:18px;background:linear-gradient(120deg,#fff,#f0f6f2);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:15px;align-items:center}
+.rank-emblem{width:62px;height:62px;border-radius:18px;background:#e4eee8;display:grid;place-items:center;font-size:30px;border:1px solid #d5e4da}
+.rank-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#789286;font-weight:800}
+.rank-title{font:800 19px 'Manrope',sans-serif;color:#344e44;margin:3px 0 4px}
+.rank-description{font-size:11px;color:#718078;line-height:1.45}
+.rank-track{height:9px;border-radius:20px;background:#e5ece7;overflow:hidden;margin-top:10px}
+.rank-fill{height:100%;width:0;background:linear-gradient(90deg,#78998a,#b2cbbb);border-radius:20px;transition:width .35s}
+.rank-meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:10px;color:#718078}
+.rank-xp{text-align:right;white-space:nowrap}.rank-xp strong{display:block;font:800 22px 'Manrope',sans-serif;color:#496c5b}.rank-xp span{font-size:10px;color:#829188}
+.rank-next{display:inline-block;margin-top:7px;padding:5px 8px;border-radius:20px;background:#e8f0eb;color:#557464;font-size:10px;font-weight:800}
+@media(max-width:560px){.rank-panel{grid-template-columns:auto minmax(0,1fr);padding:15px;gap:11px}.rank-emblem{width:52px;height:52px;font-size:25px}.rank-xp{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:7px}.rank-xp strong{font-size:18px}}
+
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="topbar"><div class="brand"><span>✦</span>21 DÍAS</div><div class="date-label" id="todayLabel"></div></div>
+ <div class="hero-content"><div class="eyebrow">Un día a la vez</div><h1>Construye tu mejor versión.</h1><p>Los grandes cambios comienzan con pequeñas acciones. Encuentra tu motivación diaria, avanza a tu ritmo y celebra cada paso.</p></div>
+</header>
+<main class="wrap">
+ <section class="stats">
+  <div class="stat"><div class="stat-head">Mis hábitos <span class="stat-icon">🌱</span></div><strong id="sHabits">0</strong><small>Hábitos en tu reto</small></div>
+  <div class="stat"><div class="stat-head">Hoy completados <span class="stat-icon">☀️</span></div><strong id="sToday">0/0</strong><small>Hábitos realizados hoy</small></div>
+  <div class="stat"><div class="stat-head">Días cumplidos <span class="stat-icon">✅</span></div><strong id="sChecks">0</strong><small>Marcas de progreso</small></div>
+  <div class="stat"><div class="stat-head">Racha actual <span class="stat-icon">🔥</span></div><strong id="sStreak">0</strong><small>Días consecutivos con avance</small></div>
+ </section>
+ <section class="rank-panel" aria-label="Mi rango de progreso">
+  <div class="rank-emblem" id="rankIcon">🌱</div>
+  <div class="rank-main"><div class="rank-kicker">Tu nivel de constancia</div><div class="rank-title" id="rankName">Rango Semilla</div><div class="rank-description" id="rankDescription">Todo gran cambio comienza con una primera acción.</div><div class="rank-track"><div class="rank-fill" id="rankFill"></div></div><div class="rank-meta"><span id="rankProgressText">0 puntos</span><span id="rankNextText">Siguiente rango: Brote</span></div></div>
+  <div class="rank-xp"><strong id="rankPoints">0 XP</strong><span>puntos de experiencia</span><div class="rank-next" id="rankBadge">🌱 Nivel inicial</div></div>
+ </section>
+ <section class="motivation-panel" aria-labelledby="motivationTitle">
+  <div><div class="motivation-kicker">✦ Tu impulso de hoy</div><h2 id="motivationTitle">Cada pequeño paso cuenta.</h2><p id="dailyMessage">No necesitas hacerlo perfecto. Solo necesitas comenzar y volver a intentarlo.</p><div class="motivation-foot" id="motivationProgress">Tu proceso es único. Avanza a tu ritmo. 🌱</div></div>
+  <div class="daily-challenge"><div class="challenge-label">🎯 Reto pequeño del día</div><h3 id="challengeTitle">Haz algo hoy por tu futuro.</h3><p id="challengeText">Elige una acción sencilla y regálate unos minutos para cumplirla.</p><button type="button" class="challenge-btn" id="challengeBtn">¡Acepto el reto!</button></div>
+ </section>
+ <section class="card learning-section" aria-labelledby="learningTitle">
+  <div class="learning-head"><div><h2 id="learningTitle">Aprende sobre tus hábitos</h2><div class="sub">Información práctica y videos para cada categoría.</div></div><span class="learn-tag">Biblioteca de aprendizaje</span></div>
+  <div class="category-picker" id="categoryPicker" aria-label="Selecciona una categoría"></div>
+  <div class="learning-detail" id="learningDetail" aria-live="polite"></div>
+ </section>
+ <div class="layout">
+  <section class="card main-card">
+   <div class="section-head"><div><h2>Mis hábitos</h2><div class="sub">Tu progreso, día por día.</div></div><button class="primary" onclick="openModal()">＋ Nuevo hábito</button></div>
+   <div class="filters">
+    <button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="active">En progreso</button><button class="filter" data-filter="done">Completados</button>
+   </div>
+   <div class="habit-list" id="habitList"></div>
+  </section>
+  <aside class="side">
+   <section class="card side-card"><h2>Tu semana</h2><div class="sub">Un vistazo a los días que avanzaste.</div><div class="week" id="week"></div></section>
+   <section class="card side-card"><h2>Meta de hoy</h2><div class="goal-row"><div class="ring" id="goalRing" style="--progress:0%"><b id="goalPct">0%</b></div><div class="goal-copy"><strong id="goalTitle">¡Tú puedes!</strong><span id="goalText">Completa tus hábitos de hoy para acercarte a tu meta.</span></div></div></section>
+   <section class="card side-card"><div class="quote">“El éxito es la suma de pequeños esfuerzos repetidos día tras día.”<strong>— Robert Collier</strong></div></section>
+  </aside>
+ </div>
+</main>
+<footer>Tu progreso se guarda automáticamente en este dispositivo. 🌿</footer>
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <form class="modal" id="habitForm">
+  <h2 id="modalTitle">Crea un hábito</h2><p>Define una acción pequeña y realista para trabajar durante 21 días.</p>
+  <div class="field"><label for="habitName">Nombre del hábito</label><input id="habitName" maxlength="55" placeholder="Ej. Leer 10 páginas" required></div>
+  <div class="field"><label for="habitCategory">Categoría</label><select id="habitCategory"><option value="🌿 Bienestar">🌿 Bienestar</option><option value="💪 Salud y ejercicio">💪 Salud y ejercicio</option><option value="📚 Aprendizaje">📚 Aprendizaje</option><option value="🧘 Mindfulness">🧘 Mindfulness</option><option value="💼 Productividad">💼 Productividad</option><option value="💧 Cuidado personal">💧 Cuidado personal</option></select></div>
+  <div class="field"><label for="startDate">Fecha de inicio</label><input id="startDate" type="date" required></div>
+  <div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button class="primary" type="submit">Guardar hábito</button></div>
+ </form>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const STORAGE='habitos21_mejorado_v2';
+let habits=[];let filter='all';let editing=null;
+try{habits=JSON.parse(localStorage.getItem(STORAGE))||[]}catch(e){habits=[]}
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=new Date();today.setHours(0,0,0,0);
+$('todayLabel').textContent=today.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function save(){localStorage.setItem(STORAGE,JSON.stringify(habits));render()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getDayNumber(h){return Math.floor((today-parseDate(h.start))/86400000)+1}
+function getDone(h){return h.days.filter(Boolean).length}
+function streakFor(h){let n=0,d=new Date(today);while(true){let idx=Math.floor((d-parseDate(h.start))/86400000);if(idx<0||idx>20||!h.days[idx])break;n++;d.setDate(d.getDate()-1)}return n}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+const dailyChallenges=[
+ {title:'Dedica 5 minutos a ti.',text:'Haz una pausa, respira profundo y reconoce algo que hayas logrado.'},
+ {title:'Muévete un poquito.',text:'Camina, estírate o baila durante 5 a 10 minutos, según tus posibilidades.'},
+ {title:'Aprende algo nuevo.',text:'Lee una página, mira una explicación breve o practica una habilidad.'},
+ {title:'Ordena un pequeño espacio.',text:'Dedica cinco minutos a organizar tu escritorio, mochila o habitación.'},
+ {title:'Elige una prioridad.',text:'Anota la tarea más importante de hoy y avanza en ella durante 10 minutos.'},
+ {title:'Cuida tu descanso.',text:'Prepara un momento tranquilo y deja a un lado las pantallas antes de dormir.'},
+ {title:'Reconoce tu avance.',text:'Escribe una cosa que hiciste bien hoy, por pequeña que parezca.'},
+ {title:'Conecta con alguien.',text:'Envía un mensaje amable o comparte unos minutos con alguien importante.'}
+];
+const encouragements=[
+ 'No tienes que cambiar toda tu vida hoy. Una decisión pequeña ya es un comienzo.',
+ 'La constancia se construye volviendo a intentarlo, incluso después de un día difícil.',
+ 'Tu ritmo también es progreso. No compares tu capítulo uno con el capítulo veinte de alguien más.',
+ 'Cada vez que cumples una pequeña promesa contigo, fortaleces la confianza en ti.',
+ 'Un día complicado no borra todo lo que has avanzado. Mañana puedes continuar.',
+ 'Celebra el esfuerzo, no solamente el resultado. Estás construyendo algo valioso.',
+ 'Hazlo sencillo, hazlo posible y repítelo. Los pequeños pasos también llegan lejos.'
+];
+const challengeStorage='habitos21_reto_diario_v1';
+const todayKey=dateKey(today);
+const challengeIndex=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000))%dailyChallenges.length;
+function renderMotivation(){
+ const total=habits.length;
+ const done=habits.filter(h=>{const n=getDayNumber(h);return n>=1&&n<=21&&h.days[n-1]}).length;
+ const completed=habits.reduce((sum,h)=>sum+getDone(h),0);
+ const message=total===0?'Tu mejor versión no se construye de golpe. Elige un hábito pequeño y date la oportunidad de empezar.':done===total?'¡Lo lograste! Hoy cumpliste todas tus metas registradas. Disfruta este avance y reconoce tu esfuerzo.':done>0?`Ya diste ${done} ${done===1?'paso':'pasos'} hoy. Cada hábito que marcas es una promesa que estás cumpliendo contigo.`:encouragements[Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%encouragements.length];
+ $('dailyMessage').textContent=message;
+ $('motivationProgress').textContent=total?`${completed} acciones completadas en tu camino de 21 días. Sigue a tu propio ritmo. 🌱`:'Empieza con algo tan pequeño que sea fácil repetirlo. 🌱';
+ const challenge=dailyChallenges[challengeIndex];$('challengeTitle').textContent=challenge.title;$('challengeText').textContent=challenge.text;
+ let status={};try{status=JSON.parse(localStorage.getItem(challengeStorage)||'{}')}catch(e){}
+ const doneToday=status.date===todayKey&&status.done===true;
+ const btn=$('challengeBtn');btn.textContent=doneToday?'✓ ¡Reto cumplido!':'¡Acepto el reto!';btn.classList.toggle('done',doneToday);btn.disabled=doneToday;
+}
+$('challengeBtn').addEventListener('click',()=>{localStorage.setItem(challengeStorage,JSON.stringify({date:todayKey,done:true}));renderMotivation();toast('¡Excelente! También cumpliste contigo. 🌟')});
+
+function openModal(index=null){editing=index;$('habitForm').reset();$('modalTitle').textContent=index===null?'Crea un hábito':'Edita tu hábito';$('habitName').value=index===null?'':habits[index].name;$('habitCategory').value=index===null?'🌿 Bienestar':habits[index].category;$('startDate').value=index===null?dateKey(today):habits[index].start;$('modalBack').classList.add('show');selectLearning($('habitCategory').value);setTimeout(()=>$('habitName').focus(),50)}
+function closeModal(){$('modalBack').classList.remove('show')}
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+$('habitCategory').addEventListener('change',e=>selectLearning(e.target.value));
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();const name=$('habitName').value.trim(),category=$('habitCategory').value,start=$('startDate').value;if(!name||!start)return; if(editing===null)habits.push({id:Date.now(),name,category,start,days:Array(21).fill(false)});else{habits[editing].name=name;habits[editing].category=category;habits[editing].start=start}closeModal();save();toast(editing===null?'¡Nuevo hábito creado!':'Hábito actualizado')});
+function toggle(id,day){const h=habits.find(x=>x.id===id);if(!h)return;const n=Math.floor((today-parseDate(h.start))/86400000)+1;if(day>n||day<1)return;h.days[day-1]=!h.days[day-1];save();if(h.days[day-1]&&day===n){const done=getDone(h);if(done===7)toast('¡Una semana de constancia! Sigue así. 🌟');else if(done===14)toast('¡Dos semanas! Mira todo lo que has construido. 💚');else if(done===21)toast('¡21 días completados! Celebra este gran logro. 🎉');else toast('¡Excelente! Un paso más hacia tu meta. 🌱')}}
+function removeHabit(id){if(confirm('¿Seguro que deseas borrar este hábito? También se eliminarán sus 21 días de progreso.')){habits=habits.filter(h=>h.id!==id);save();toast('Hábito eliminado')}}
+
+const categoryLearning = {
+ "🌿 Bienestar": {title:"Bienestar",icon:"🌿",description:"El bienestar reúne acciones cotidianas que ayudan a cuidar el equilibrio físico, emocional y social. No significa sentirse bien todo el tiempo, sino construir una rutina que apoye tu calidad de vida.",tips:["Empieza con una acción pequeña y fácil de repetir.","Combina descanso, alimentación, movimiento y convivencia.","Observa cómo te sientes y ajusta tus metas sin exigirte perfección."],video:"hábitos de bienestar integral y autocuidado",videoId:""},
+ "💪 Salud y ejercicio": {title:"Salud y ejercicio",icon:"💪",description:"La actividad física regular favorece la salud cardiovascular, la fuerza, la movilidad y el estado de ánimo. Elige una actividad adecuada a tu condición y aumenta poco a poco.",tips:["Comienza con caminatas o movimientos suaves si eres principiante.","Incluye calentamiento y vuelta a la calma.","Respeta el descanso; detente si aparece dolor intenso, mareo o falta de aire inusual."],video:"actividad física para principiantes ejercicio seguro",videoId:""},
+ "📚 Aprendizaje": {title:"Aprendizaje",icon:"📚",description:"Aprender de forma constante fortalece conocimientos y habilidades. Las sesiones breves, la práctica activa y el repaso espaciado suelen ser más útiles que estudiar todo de una sola vez.",tips:["Estudia en bloques cortos con pausas.","Explica con tus propias palabras lo que aprendiste.","Repasa después de un día y vuelve a practicar días más tarde."],video:"técnicas de estudio aprendizaje activo y repaso espaciado",videoId:""},
+ "🧘 Mindfulness": {title:"Mindfulness",icon:"🧘",description:"La atención plena consiste en dirigir la atención al momento presente con una actitud de curiosidad y sin juzgar. Puede practicarse con la respiración, los sentidos o actividades cotidianas.",tips:["Prueba una pausa de respiración de 2 a 5 minutos.","Nota los pensamientos y vuelve suavemente a tu respiración.","No necesitas dejar la mente en blanco para practicar."],video:"meditación guiada mindfulness para principiantes español",videoId:"vXUk988fjxI"},
+ "💼 Productividad": {title:"Productividad",icon:"💼",description:"Ser productivo no es hacer muchas cosas a la vez, sino dedicar tiempo y atención a lo que realmente importa. Planificar prioridades y dividir tareas ayuda a avanzar con menos saturación.",tips:["Elige tres prioridades realistas para el día.","Divide tareas grandes en pasos de 15 a 30 minutos.","Deja espacios para pausas y evita llenar toda tu agenda."],video:"gestión del tiempo método pomodoro prioridades",videoId:"YrQYZWyL5GM"},
+ "💧 Cuidado personal": {title:"Cuidado personal",icon:"💧",description:"El cuidado personal incluye hábitos de higiene, descanso, hidratación y atención a las propias necesidades. Las rutinas sencillas y constantes ayudan a mantener la salud y prevenir molestias.",tips:["Mantén una rutina de higiene adecuada a tus necesidades.","Ten agua disponible y bebe regularmente durante el día.","Procura horarios de sueño constantes y un ambiente cómodo para descansar."],video:"rutina de autocuidado higiene sueño hidratación",videoId:""}
+};
+let selectedLearning = "🌿 Bienestar";
+function selectLearning(category){
+ if(!categoryLearning[category]) return;
+ selectedLearning=category;
+ document.querySelectorAll('.category-choice').forEach(b=>{const active=b.dataset.category===category;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ const c=categoryLearning[category];
+ const player=c.videoId?`<iframe src="https://www.youtube-nocookie.com/embed/${c.videoId}?rel=0" title="Video sobre ${escapeHTML(c.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="video-placeholder"><b>▶</b>Seleccionaste <strong>${escapeHTML(c.title)}</strong>.<br>Explora videos educativos relacionados con esta categoría.</div>`;
+ $('learningDetail').innerHTML=`<div class="learning-copy"><div class="learn-tag">Guía de la categoría</div><h3>${c.icon} ${c.title}</h3><p>${c.description}</p><h4>Consejos para comenzar</h4><ul>${c.tips.map(t=>`<li>${escapeHTML(t)}</li>`).join('')}</ul></div><div class="video-area"><div class="video-frame">${player}</div><div class="video-actions"><a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.video)}" target="_blank" rel="noopener noreferrer">▶ Ver más videos de ${escapeHTML(c.title)}</a></div><div class="video-note">Los videos se reproducen desde YouTube. Si el reproductor no está disponible, utiliza el botón para abrir los resultados de esta categoría.</div></div>`;
+}
+function renderLearning(){
+ $('categoryPicker').innerHTML=Object.entries(categoryLearning).map(([key,c])=>`<button type="button" class="category-choice" data-category="${escapeHTML(key)}" aria-pressed="false"><span class="choice-icon">${c.icon}</span><span>${c.title}</span></button>`).join('');
+ document.querySelectorAll('.category-choice').forEach(b=>b.addEventListener('click',()=>selectLearning(b.dataset.category)));
+ selectLearning(selectedLearning);
+}
+
+const rankLevels=[
+ {name:'Semilla',icon:'🌱',min:0,description:'Estás comenzando. Cada acción es una semilla de cambio.',badge:'Inicio del camino'},
+ {name:'Brote',icon:'🌿',min:50,description:'Ya estás creando movimiento. Sigue cuidando tus pequeños avances.',badge:'Primeros avances'},
+ {name:'Explorador',icon:'🧭',min:120,description:'Estás descubriendo lo que puedes lograr con constancia.',badge:'Explorando tu potencial'},
+ {name:'Constante',icon:'🔥',min:220,description:'Tu esfuerzo empieza a convertirse en una rutina más sólida.',badge:'Hábito en construcción'},
+ {name:'Imparable',icon:'🏆',min:350,description:'Has demostrado compromiso. Los días difíciles también cuentan.',badge:'Gran determinación'},
+ {name:'Leyenda',icon:'👑',min:500,description:'Tu constancia merece celebrarse. Inspira con tu propio ejemplo.',badge:'21 días y más allá'}
+];
+function renderRank(){
+ const xp=habits.reduce((sum,h)=>sum+getDone(h),0)*10;
+ let idx=0;for(let i=0;i<rankLevels.length;i++){if(xp>=rankLevels[i].min)idx=i;else break}
+ const current=rankLevels[idx],next=rankLevels[idx+1];
+ $('rankIcon').textContent=current.icon;$('rankName').textContent=`Rango ${current.name}`;$('rankDescription').textContent=current.description;$('rankPoints').textContent=`${xp} XP`;$('rankBadge').textContent=`${current.icon} ${current.badge}`;
+ if(next){const span=next.min-current.min,earned=xp-current.min,pct=Math.max(0,Math.min(100,earned/span*100));$('rankFill').style.width=pct+'%';$('rankProgressText').textContent=`${xp-current.min} / ${span} XP en este rango`;$('rankNextText').textContent=`Siguiente rango: ${next.name} · ${next.min-xp} XP restantes`}
+ else{$('rankFill').style.width='100%';$('rankProgressText').textContent='¡Has alcanzado el rango máximo!';$('rankNextText').textContent='Rango máximo alcanzado 👑'}
+ const seen=localStorage.getItem('habitos21_rango_visto_v1');
+ if(seen===null){localStorage.setItem('habitos21_rango_visto_v1',String(idx))}
+ else if(idx>Number(seen)){toast(`¡Nuevo rango desbloqueado: ${current.name}! ${current.icon}`);localStorage.setItem('habitos21_rango_visto_v1',String(idx))}
+ else if(idx<Number(seen)){localStorage.setItem('habitos21_rango_visto_v1',String(idx))}
+}
+
+function renderWeek(){const names=['D','L','M','M','J','V','S'];let html='';for(let i=6;i>=0;i--){let d=new Date(today);d.setDate(today.getDate()-i);let k=dateKey(d);let done=habits.some(h=>{let idx=Math.floor((d-parseDate(h.start))/86400000);return idx>=0&&idx<21&&h.days[idx]});html+=`<div class="week-day ${i===0?'today':''}">${names[d.getDay()]}<b style="${done?'background:#e2f0e8;color:#4d806b':''}">${d.getDate()}</b></div>`}$('week').innerHTML=html}
+function render(){
+ renderMotivation();
+ renderRank();
+ const todayDone=habits.filter(h=>{let n=getDayNumber(h);return n>=1&&n<=21&&h.days[n-1]}).length;
+ const checks=habits.reduce((a,h)=>a+getDone(h),0);
+ const allStreak=Math.max(0,...habits.map(streakFor));
+ $('sHabits').textContent=habits.length;$('sToday').textContent=`${todayDone}/${habits.length}`;$('sChecks').textContent=checks;$('sStreak').textContent=allStreak;
+ let pct=habits.length?Math.round(todayDone/habits.length*100):0;$('goalRing').style.setProperty('--progress',pct+'%');$('goalPct').textContent=pct+'%';$('goalTitle').textContent=habits.length&&pct===100?'¡Meta cumplida!':todayDone>0?'¡Vas avanzando!':'¡Tú puedes!';$('goalText').textContent=habits.length?`${todayDone} de ${habits.length} hábitos completados hoy. ${pct===100?'¡Disfruta tu logro!':'Cada paso cuenta.'}`:'Agrega tu primer hábito para comenzar. ¡Este es tu momento!';
+ renderWeek();
+ let shown=habits.filter(h=>{let n=getDayNumber(h),complete=getDone(h)===21;return filter==='all'||(filter==='active'&&!complete)||(filter==='done'&&complete)});
+ if(!shown.length){$('habitList').innerHTML=`<div class="empty">✨<b>${habits.length?'No hay hábitos en esta categoría':'Todavía no has agregado hábitos'}</b>${habits.length?'Prueba con otro filtro.':'Pulsa “Nuevo hábito” y empieza a construir una rutina que te haga bien.'}</div>`;return}
+ $('habitList').innerHTML=shown.map(h=>{
+  const n=getDayNumber(h),done=getDone(h),progress=Math.round(done/21*100),streak=streakFor(h);
+  let days=Array.from({length:21},(_,i)=>{let day=i+1,disabled=day>n||n<1,cls=h.days[i]?'done':(day===n?'current':'');return `<button class="day ${cls}" ${disabled?'disabled':''} onclick="toggle(${h.id},${day})" aria-label="Día ${day}, ${h.days[i]?'completado':'pendiente'}"><span>${h.days[i]?'✓':day}</span>${day<=7?'Sem 1':day<=14?'Sem 2':'Sem 3'}</button>`}).join('');
+  return `<article class="habit"><div class="habit-top"><div class="habit-emoji">${h.category.split(' ')[0]}</div><div class="habit-info"><div class="habit-name">${escapeHTML(h.name)}</div><div class="habit-meta">${escapeHTML(h.category)} · ${n<1?'Comienza pronto':n>21?'Reto finalizado':`Día ${n} de 21`}</div></div><div class="habit-actions"><button class="more" title="Editar hábito" aria-label="Editar ${escapeHTML(h.name)}" onclick="openModal(${habits.indexOf(h)})">✎</button><button class="delete-btn" title="Borrar hábito" aria-label="Borrar ${escapeHTML(h.name)}" onclick="removeHabit(${h.id})">🗑</button></div></div><div class="habit-progress"><span>Progreso del reto</span><b>${done}/21 · ${progress}%</b></div><div class="track"><div class="fill" style="width:${progress}%"></div></div><div class="days">${days}</div><div class="habit-bottom"><span class="streak">🔥 ${streak} ${streak===1?'día':'días'} de racha</span><button class="mark-btn ${n>=1&&n<=21&&h.days[n-1]?'done':''}" ${n<1||n>21?'disabled':''} onclick="toggle(${h.id},${n})">${n<1?'Aún no inicia':n>21?'Reto terminado':h.days[n-1]?'✓ Completado hoy':'Marcar hoy ✓'}</button></div></article>`;
+ }).join('');
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+renderLearning();
+render();
+</script>
+</body>
+</html>
